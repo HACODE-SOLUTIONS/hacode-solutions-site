@@ -1,90 +1,101 @@
+import Link from "next/link";
+import { ArrowLeft, Mail } from "lucide-react";
 import { generateSEO } from "@/lib/seo";
+import { ContactAmbient } from "@/components/ContactAmbient";
+import { ContactForm } from "@/components/ContactForm";
+import { SlabMark } from "@/components/SlabMark";
 
 export const metadata = generateSEO({
-  title: "Contact Us",
+  title: "Get in touch",
   description:
-    "Get in touch with HACODE SOLUTIONS. Questions about DevSpecs, custom specifications, or partnerships? We're here to help.",
+    "Tell HACODE the bottleneck slowing your company down. We deliver the outcome — less time, lower cost, no manual work.",
   path: "/contact",
 });
 
+const linkFocus =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan";
+
+function DirectContact({ delay }: { delay: string }) {
+  return (
+    <div className={`animate-rise motion-reduce:animate-none ${delay}`}>
+      <p className="text-sm text-zinc-300">Or write directly</p>
+      <a
+        href="mailto:contact@hacode.solutions"
+        className={`mt-2 inline-flex items-center gap-2 text-base font-medium text-white transition-colors duration-300 hover:text-brand-cyan ${linkFocus}`}
+      >
+        <Mail className="h-4 w-4 text-brand-cyan" aria-hidden="true" />
+        contact@hacode.solutions
+      </a>
+      <div className="mt-4 flex flex-col gap-1.5 text-sm text-zinc-300 sm:flex-row sm:flex-wrap sm:gap-x-4">
+        <a
+          href="mailto:sales@hacode.solutions"
+          className={`w-fit underline decoration-white/20 underline-offset-4 transition duration-300 hover:text-white hover:decoration-white ${linkFocus}`}
+        >
+          Sales · sales@hacode.solutions
+        </a>
+        <a
+          href="mailto:support@hacode.solutions"
+          className={`w-fit underline decoration-white/20 underline-offset-4 transition duration-300 hover:text-white hover:decoration-white ${linkFocus}`}
+        >
+          Support · support@hacode.solutions
+        </a>
+      </div>
+      <p className="mt-3 text-sm text-zinc-300">We reply within two business days.</p>
+    </div>
+  );
+}
+
 export default function ContactPage() {
   return (
-    <div className="container mx-auto px-4 py-16 max-w-3xl">
-      <h1 className="text-4xl md:text-5xl font-bold mb-6">Contact Us</h1>
-      <p className="text-xl text-gray-400 mb-12">
-        Have questions about DevSpecs? Need custom specifications? Let's talk.
-      </p>
-
-      <div className="bg-brand-gray rounded-xl p-8 mb-8">
-        <h2 className="text-2xl font-bold mb-6">Get in Touch</h2>
-
-        <div className="space-y-6">
-          <div>
-            <h3 className="font-bold mb-2">Email</h3>
-            <a
-              href="mailto:contact@hacode.solutions"
-              className="text-brand-purple hover:text-purple-400"
-            >
-              contact@hacode.solutions
-            </a>
-          </div>
-
-          <div>
-            <h3 className="font-bold mb-2">GitHub</h3>
-            <a
-              href="https://github.com/HACODE-SOLUTIONS"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-brand-purple hover:text-purple-400"
-            >
-              github.com/HACODE-SOLUTIONS
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-6">
-        <div className="bg-brand-gray rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3">Sales Inquiries</h3>
-          <p className="text-gray-400 mb-4">
-            Interested in custom DevSpecs or enterprise solutions?
-          </p>
-          <a
-            href="mailto:sales@hacode.solutions"
-            className="text-brand-purple hover:text-purple-400 font-semibold"
+    <div className="relative min-h-screen bg-brand-black text-white">
+      <ContactAmbient />
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <div className="mx-auto my-auto w-full max-w-6xl px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
+          <Link
+            href="/"
+            className={`inline-flex items-center gap-2 text-sm font-medium text-zinc-300 transition-colors duration-300 hover:text-white animate-rise motion-reduce:animate-none ${linkFocus}`}
           >
-            sales@hacode.solutions
-          </a>
-        </div>
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            HACODE
+          </Link>
 
-        <div className="bg-brand-gray rounded-xl p-6">
-          <h3 className="text-xl font-bold mb-3">Support</h3>
-          <p className="text-gray-400 mb-4">
-            Need help with a DevSpec you purchased?
-          </p>
-          <a
-            href="mailto:support@hacode.solutions"
-            className="text-brand-purple hover:text-purple-400 font-semibold"
-          >
-            support@hacode.solutions
-          </a>
-        </div>
-      </div>
+          <div className="mt-10 grid items-start gap-12 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-20 xl:gap-28">
+            <div className="min-w-0">
+              <div className="flex items-center gap-3 animate-rise motion-reduce:animate-none [animation-delay:80ms]">
+                <SlabMark className="h-12 w-auto" />
+                <p className="text-xs font-medium uppercase tracking-[0.22em] text-zinc-300">
+                  Get in touch
+                </p>
+              </div>
 
-      <div className="mt-12 bg-brand-dark rounded-xl p-8 border border-brand-gray">
-        <h2 className="text-2xl font-bold mb-4">Before You Contact Us</h2>
-        <p className="text-gray-300 mb-4">
-          Many common questions are answered in our{" "}
-          <a href="/how-it-works" className="text-brand-purple hover:text-purple-400">
-            How It Works
-          </a>{" "}
-          page. For technical questions about using DevSpecs with AI coding
-          agents, check out our documentation on GitHub.
-        </p>
-        <p className="text-gray-300">
-          We typically respond to all inquiries within 24-48 hours during
-          business days.
-        </p>
+              <div
+                aria-hidden="true"
+                className="mt-6 h-px w-16 origin-left animate-draw bg-gradient-to-r from-brand-slab via-white to-brand-cyan motion-reduce:animate-none [animation-delay:140ms]"
+              />
+
+              <h1
+                id="contact-heading"
+                className="mt-6 text-balance text-[1.65rem] font-semibold leading-[1.15] tracking-tight min-[390px]:text-[1.85rem] sm:text-4xl lg:text-[2.65rem] xl:text-5xl animate-rise motion-reduce:animate-none [animation-delay:160ms]"
+              >
+                Tell us the bottleneck.
+                <span className="mt-2 block">We deliver the outcome.</span>
+              </h1>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-zinc-300 sm:text-lg animate-rise motion-reduce:animate-none [animation-delay:240ms]">
+                Share what is slowing the company down — we deliver the result.
+              </p>
+
+              <div className="mt-12 hidden lg:block">
+                <DirectContact delay="[animation-delay:320ms]" />
+              </div>
+            </div>
+
+            <ContactForm />
+
+            <div className="lg:hidden">
+              <DirectContact delay="[animation-delay:640ms]" />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
